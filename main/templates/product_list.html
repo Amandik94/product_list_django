@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<a href="{% url 'product_add' %}" class="btn btn-primary">➕ Добавить товар</a>
+
+<div class="product-grid">
+    {% for product in products %}
+        <div class="product-card">
+            <img src="{{ product.photo.url }}">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="price">{{ product.price }} ₸</div>
+
+            <form method="post" action="{% url 'product_delete' product.id %}">
+                {% csrf_token %}
+                <button class="btn btn-danger">Удалить</button>
+            </form>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
